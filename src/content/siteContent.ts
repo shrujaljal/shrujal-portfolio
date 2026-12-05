@@ -219,19 +219,25 @@ export const dashboards = {
       metrics: [
         { value: "120K", label: "payouts across 12 corridors" },
         { value: "2.5x", label: "worst corridor vs network failure rate" },
-        { value: "~50%", label: "of failures caused by bad recipient data" },
+        { value: "Day 1", label: "outage caught, 1 false alarm in 9 months" },
       ],
       findings: [
         "UK to Nigeria bank payouts fail at 8.0% against a 3.2% network benchmark, mostly from invalid account details.",
-        "A rolling-baseline SQL check flags a 6-day partner outage in the Philippines on day one.",
-        "Kenya prefunding runs dry in the last 3 days of each month, a clear fix for Treasury.",
+        "Partner monitoring on a 28 day rolling baseline flags a Philippines wallet outage on day one and on all 6 outage days, with 1 false alarm in 9 months.",
+        "Kenya prefunding runs dry in the last 3 days of each month, so Treasury tops up before day 27.",
+        "A second page turns every finding into an action plan: what to fix, which team owns it and what it is worth.",
       ],
-      tools: ["SQL (CTEs, window functions)", "Python (pandas)", "Tableau (LOD, filter actions)", "Data quality"],
+      tools: ["SQL (CTEs, window functions)", "Python (pandas)", "Tableau (LOD, filter actions, navigation)", "Anomaly detection", "Data quality"],
       links: [
         {
           label: "Open live dashboard",
           href: "https://public.tableau.com/app/profile/shrujal.agarwal/viz/PayoutNetworkHealthcross-BorderPayments/PayoutNetworkHealth-JantoSep2026",
           primary: true,
+        },
+        {
+          label: "Monitoring & actions page",
+          href: "https://public.tableau.com/app/profile/shrujal.agarwal/viz/PayoutNetworkHealthcross-BorderPayments/MonitoringActions",
+          primary: false,
         },
         { label: "Code & analysis", href: "https://github.com/shrujaljal/payments-analytics", primary: false },
       ],
